@@ -21,6 +21,8 @@ darauf startet von selbst. Floppy Hub gibt es als **App mit grafischer Oberfläc
   Netz; mit ID-Nummer, Kontakten, Rangliste und **Schach** gegeneinander. Dazu ein **Offener Chat** zum Reinschnuppern
   mit Admin und Moderation.
 - **Minispiel „Diskettenlager“** (Sokoban mit Disketten) mit Level-Editor, Rekorden und eigenen Leveln.
+- **Erweiterungen** – über [Elios](https://github.com/MaelVW/Floppy/blob/main/docs/modding.md) installierbar, bringen
+  eigene Reiter in die Werkzeugleiste mit. Nie Code von außen, nur Text/JSON – Details für Entwickler in `docs/modding.md`.
 - **Automatische Updates** – ein Klick genügt, die App lädt das neue Setup selbst und startet neu.
 - Hell-/Dunkelmodus, Deutsch/Englisch, im Stil klassischer Windows-Programme um 2000–2010 (WinRAR, VLC, Audacity).
 
