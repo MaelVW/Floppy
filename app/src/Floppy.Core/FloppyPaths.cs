@@ -46,6 +46,13 @@ public sealed class FloppyPaths
     /// <summary>Minispiel: eigene Level aus dem Editor.</summary>
     public string LevelsDir => Path.Combine(UserData, "levels");
 
+    /// <summary>
+    /// Erweiterungen (Elios-Format): immer benutzereigen, aus demselben Grund wie <see cref="TrustFile"/> und
+    /// <see cref="ChatDir"/> - ein freigegebener Programmordner koennte sonst von jedem Windows-Konto beschrieben
+    /// werden. Elios installiert dorthin; die App liest nur dort, nie aus einem gleichnamigen <c>mods.aus</c> daneben.
+    /// </summary>
+    public string ModsDir => Path.Combine(UserData, "mods");
+
     /// <summary>Programmordner, wenn beschreibbar - sonst <see cref="UserData"/> (V1: Get-WritableDir).</summary>
     public string DataHome => _dataHome ??= IsWritable(Home) ? Home : EnsureDirectory(UserData);
 

@@ -209,6 +209,13 @@ public partial class MainWindow : PanelContainer, IAppHost
         AddView(new LogView());
         AddView(new SettingsView());
         AddView(new HelpView());
+
+        foreach (var mod in Services.Mods)
+        {
+            var view = new ModTabView();
+            view.SetMod(mod);
+            AddView(view);
+        }
     }
 
     private PanelContainer BuildToolbar()
@@ -238,6 +245,21 @@ public partial class MainWindow : PanelContainer, IAppHost
         row.AddChild(new VSeparator());
         Tool("log", "log");
         Tool("settings", "settings");
+
+        if (Services.Mods.Count > 0)
+        {
+            row.AddChild(new VSeparator());
+            foreach (var mod in Services.Mods)
+            {
+                var key = "mod-" + mod.Manifest.Id;
+                var b = new ToolButton(mod.Manifest.Name, "mod", mod.Manifest.Description) { ToggleMode = true, ButtonGroup = _toolGroup };
+                b.Icon = ModIcon.Load(mod);   // eigenes Icon statt des IconForge-Platzhalters, wenn vorhanden
+                b.Pressed += () => ShowView(key);
+                _tools[key] = b;
+                row.AddChild(b);
+            }
+        }
+
         row.AddChild(Ui.Spacer());
 
         var brandName = Ui.Label("FLOPPY HUB", "BoldLabel");

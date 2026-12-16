@@ -67,6 +67,23 @@ public sealed class AppServices
     /// <summary>Prueft einmal pro Start im Hintergrund auf ein neueres Release.</summary>
     public Services.UpdateService Updates => _updates ??= new Services.UpdateService(this);
 
+    private IReadOnlyList<Floppy.Core.Mods.LoadedMod>? _mods;
+
+    /// <summary>
+    /// Geladene <c>tab</c>-Erweiterungen (Elios-Format). Wird einmal beim ersten Zugriff eingelesen; uebersprungene
+    /// Erweiterungen landen als Warnung im Log, nie als Absturz - siehe <see cref="Floppy.Core.Mods.ModLoader"/>.
+    /// </summary>
+    public IReadOnlyList<Floppy.Core.Mods.LoadedMod> Mods => _mods ??= LoadMods();
+
+    private IReadOnlyList<Floppy.Core.Mods.LoadedMod> LoadMods()
+    {
+        var version = (string)Godot.ProjectSettings.GetSetting("application/config/version");
+        var result = Floppy.Core.Mods.ModLoader.Scan(Paths.ModsDir, version);
+        foreach (var problem in result.Problems)
+            Log.Write(LogLevel.Warn, $"Erweiterung \"{problem.FolderName}\" uebersprungen ({problem.Problem}){(problem.Detail is null ? "" : ": " + problem.Detail)}.");
+        return result.Tabs;
+    }
+
     private static string DefaultHome()
     {
         // Exportierte App: Ordner der FloppyHub.exe. Im Editor: Projektordner (zum Testen).

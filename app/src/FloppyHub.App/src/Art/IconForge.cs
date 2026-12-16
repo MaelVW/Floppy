@@ -33,6 +33,7 @@ public static class IconForge
         ["log"] = new(32, false, (c, _) => LogPage(c)),
         ["settings"] = new(32, false, (c, _) => Gear(c)),
         ["help"] = new(32, false, (c, _) => Help(c)),
+        ["mod"] = new(32, false, (c, _) => Plug(c)),
 
         // ---- Datentraeger (32, gross dargestellt) ----
         ["media_floppy"] = new(32, false, (c, _) => Floppy(c, star: false)),
@@ -277,6 +278,20 @@ public static class IconForge
         c.Rect(13, 20, 7, 2, C("#22252b"));
         c.Disc(16.5f, 8f, 5.2f, C("#d63a2f"));
         c.Disc(15f, 6.5f, 1.8f, C("#ff9b8f"));
+        c.Outline(C("#1a1b20"));
+        c.DropShadow(Shade);
+    }
+
+    /// <summary>Platzhalter fuer eine Erweiterung ohne eigenes Icon (Elios-Modding, siehe <see cref="FloppyHub.App.Ui.ModTabView"/>).</summary>
+    private static void Plug(PixelCanvas c)
+    {
+        c.Disc(16, 16, 13, C("#4a90a4"));
+        c.Disc(12.5f, 11.5f, 6, A("#ffffff", 0.18f));
+        var w = C("#ffffff");
+        c.Rect(11, 15, 10, 8, w);   // Stecker-Koerper
+        c.Rect(13, 9, 2, 6, w);     // Kontaktstift links
+        c.Rect(17, 9, 2, 6, w);     // Kontaktstift rechts
+        c.Rect(15, 23, 2, 4, w);    // Kabel
         c.Outline(C("#1a1b20"));
         c.DropShadow(Shade);
     }

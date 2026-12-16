@@ -1,0 +1,9 @@
+{
+  "title": "Notizen",
+  "elements": [
+    { "type": "text", "value": "Kurze Notizen - mit \"Speichern\" landen sie in zustand.json und sind beim naechsten Start wieder da." },
+    { "type": "textarea", "id": "notiz", "placeholder": "Schreib was...", "rows": 10 },
+    { "type": "checkbox", "id": "beispiel-haken", "label": "Beispiel-Haken (wird mitgespeichert)" },
+    { "type": "button", "id": "speichern", "label": "Speichern", "action": "save" }
+  ]
+}

@@ -480,6 +480,26 @@ public partial class Main : Control
                 foreach (var node in _main.FindChildren("*", "ScrollContainer", true, false))
                     if (node is ScrollContainer scroll && scroll.IsVisibleInTree()) scroll.ScrollVertical = 100000;
                 break;
+            case { } v when v.StartsWith("mod-", StringComparison.Ordinal) && !v.EndsWith("-save-click", StringComparison.Ordinal) && _main is not null:
+                // Vorschau einer geladenen Erweiterung: --view mod-<id> zeigt ihren Reiter direkt (die normale
+                // --view-Pruefung laesst dynamische Reiter aussen vor, ShowView() selbst aber nicht).
+                _main.ShowView(v);
+                break;
+            case { } v when v.EndsWith("-save-click", StringComparison.Ordinal) && _main is not null:
+                // Test: Notizfeld per simuliertem Text fuellen, "Speichern" druecken, danach steht es in zustand.json
+                var tabKey = v[..^"-save-click".Length];
+                _main.ShowView(tabKey);
+                await ToSignal(GetTree().CreateTimer(0.3), SceneTreeTimer.SignalName.Timeout);
+                var textEdit = _main.FindChildren("*", "TextEdit", true, false).OfType<TextEdit>().FirstOrDefault();
+                if (textEdit is not null) textEdit.Text = "Probetext aus der Vorschau";
+                // Nur Knoepfe mit diesem Label - die Werkzeugleiste hat auch Button-Knoten, aber keinen mit diesem Text
+                var saveButton = _main.FindChildren("*", "Button", true, false).OfType<Button>().FirstOrDefault(b => b.Text == "Speichern");
+                saveButton?.EmitSignal(BaseButton.SignalName.Pressed);
+                await ToSignal(GetTree().CreateTimer(0.3), SceneTreeTimer.SignalName.Timeout);
+                GD.Print($"MOD SAVE CLICK OK text=[{textEdit?.Text}] buttonFound={saveButton is not null} readOnly={_s.ReadOnlyMode}");
+                _quitting = true;
+                GetTree().Quit();
+                return;
             case "steam-scan" or "steam-scan-none" when _main is not null:
                 // Steam durchsuchen: echte Suche in den Steam-Dateien dieses PCs ("-none": so, als waere Steam nicht da)
                 _main.ShowView("library");

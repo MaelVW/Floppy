@@ -192,6 +192,11 @@ STEAM_FOOTER_LOADING = Games that Steam is still downloading are not pre-selecte
 STEAM_ADDED = Steam games added: {0}
 STEAM_ADD_FAILED = The library could not be written:\n{0}
 
+# ---- Extensions (modding, Elios) ----
+MOD_EMPTY = This extension has no content (yet).
+MOD_SAVED = {0}: saved.
+MOD_SAVE_FAILED = {0}: save failed.
+
 # ---- Drives ----
 DRIVES_HINT = Display only: the Floppy Launcher still watches drive A: exclusively.
 DRIVES_SHOW_INTERNAL = Show internal drives

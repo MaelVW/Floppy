@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "notizen",
+  "name": "Notizen",
+  "version": "1.0.0",
+  "author": "Dein Name",
+  "description": "Ein Reiter fuer schnelle Notizen - das Beispiel aus der Elios-Vorgabe.",
+  "game": "floppy-hub",
+  "gameVersion": "3.2.0",
+  "kind": "tab",
+  "entry": "tab.json",
+  "options": [],
+  "permissions": []
+}

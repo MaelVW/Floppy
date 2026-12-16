@@ -189,6 +189,20 @@ Fünf bis zehn kleine Easter Eggs in der App (Freundeskreis hat Spaß daran). Ab
   Fenster und `library.csv.bak` fangen Fehlgriffe auf. Regeln: `Floppy.Core/Vdf.cs` (Parser für Valves Textformat,
   hart gegen kaputte Dateien), `Floppy.Core/SteamScanner.cs`, Dialog `Ui/SteamScanDialog.cs`; Tests in
   `SteamScannerTests.cs`.
+- **Erweiterungen / Modding fuer Elios (umgesetzt, Zweig `Feature-Erweiterungen`, 2026-12-16):** Floppy Hub ist eines
+  der Spiele im Katalog von Maels Spiele-Launcher **Elios**; dessen gemeinsame Vorgabe ("Elios-Erweiterungen Format
+  1") verlangt von jedem Spiel einen Lader fuer `mods/*/mod.json`. Umgesetzt ist Art **`tab`**: eine Erweiterung
+  bekommt einen eigenen Reiter in der Werkzeugleiste mit `name`/`icon`. Art `mod` (veraendert Bestehendes) wird
+  erkannt, aber noch uebersprungen - kein Anwendungsfall dafuer bisher. Bewusst **kein Code von aussen**: Die
+  Einstiegsdatei (`entry`) ist Floppy Hubs eigenes, winziges `tab.json`-Format (Text, Notizfeld, Haken, Speichern-
+  Knopf - siehe `docs/modding.md`), passend zur bisherigen Linie ("nichts Ausfuehrbares von aussen" wie bei
+  `game.txt`/`library.csv`/Levelpaketen). Erweiterungen liegen unter `%LOCALAPPDATA%\FloppyHub\mods` (wie
+  Vertrauensliste/Chat/Cover-Cache immer im Benutzerordner, nie im - oft schreibgeschuetzten und geteilten -
+  Programmordner; weicht von der Elios-Vorgabe "relativ zum Spielordner" ab, in `docs/modding.md` vermerkt).
+  Jede kaputte/boesartige Erweiterung wird einzeln uebersprungen und als Warnung geloggt, nie ein Absturz. Regeln:
+  `Floppy.Core/Mods/` (`ModManifestFile`, `TabEntryFile`, `ModLoader`, `ModState`), Oberflaeche `Ui/ModTabView.cs`
+  + `Art/ModIcon.cs`; Tests in `ModsTests.cs`. Beispiel: `beispiel-mod/` (installierbar als Zip), Anleitung
+  `docs/modding.md` (dort auch die vorgeschlagene Katalog-Zeile fuer Elios).
 - **Code-Duell (Bot-Arena, noch nicht umgesetzt):** wird ein **Unterspiel im Bereich „Minispiel“** und
   **kein eigener Reiter** in der Werkzeugleiste. Die Ansicht „Minispiel“ bekommt dafür eine
   Spielauswahl (Diskettenlager, Code-Duell, …). Skizze vom 2026-09-18: Arena-Regeln in `Floppy.Core`
